@@ -5,7 +5,7 @@ Quantumult X 自用配置与分流规则。
 ## 目录结构
 
 ```
-profiles/qx-template.conf   脱敏后的完整配置模板（含 18 个策略组）
+profiles/qx-template.conf   脱敏后的完整配置模板（含 24 个策略组）
 rules/bybit.list            bybit 全量分流
 rules/custom.list           个人自定义分流
 USGames.list                美区游戏分流
@@ -25,6 +25,24 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 `bybit.list` 带 `inserted-resource=true`：因为 `[policy]` 里的策略组无法远程订阅，
 `bybit` 组必须在本地存在；同时这条资源需要压过其它远程规则（如 `全球加速` 里
 `DOMAIN-SUFFIX,bybit.com`），所以用 inserted-resource 提升到本地规则同级优先级。
+
+## AI / 游戏分流
+
+模板里已含 6 个专用策略组，规则来自上游（自动跟随更新，不必自己维护）：
+
+| 策略组 | 规则来源 | 备用节点顺序 |
+|---|---|---|
+| ChatGPT | `TannayeJ/ai-vendor-rules` openai.list | 狮城 → 美国 → 菲律宾 |
+| Claude | `TannayeJ/ai-vendor-rules` claude.list | 美国 → 日本 → 狮城 |
+| Gemini | `VPSDance/ai-proxy-rules` google-ai.list | 狮城 → 美国 → 日本 |
+| TikTok | `Semporia/TikTok-Unlock` TikTok.list | 美国 → 狮城 → 日本 → 台湾 → 香港 |
+| 美区游戏 | 本仓库 `USGames.list` | 美国 → 自动选择 → direct |
+| 国际游戏 | `blackmatrix7` Game.list | 美国 → 狮城 → 日本 → 台湾 → proxy |
+
+其中 ChatGPT / Claude / Gemini / TikTok 四条带 `inserted-resource=true`：这些域名
+已被 `Ai-All-In-One`（→ 美国节点）和 `国际媒体`（TikTok → 台湾节点）等远程资源占住，
+编译后 order_id 更靠前。若不提升优先级，自己加的规则不生效（实测：`chatgpt.com`
+仍命中 `Ai-All-In-One`）。
 
 ## 用法二：整份配置（新设备初始化）
 
