@@ -6,7 +6,8 @@ Quantumult X 自用配置与分流规则。
 
 ```
 profiles/qx-template.conf   脱敏后的完整配置模板（含 24 个策略组）
-rules/bybit.list            bybit 全量分流
+rules/bybit.list            bybit.com 系列分流（走 bybit 组 / 菲律宾）
+rules/bybit-eu.list         bybit.eu 系列分流（走 bybitEu 组 / 欧洲节点）
 rules/custom.list           个人自定义分流
 USGames.list                美区游戏分流
 ```
@@ -17,6 +18,7 @@ USGames.list                美区游戏分流
 
 ```
 https://raw.githubusercontent.com/scccy/QuanX/main/rules/bybit.list, tag=bybit分流, force-policy=bybit, inserted-resource=true, update-interval=86400, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/scccy/QuanX/main/rules/bybit-eu.list, tag=bybitEU分流, force-policy=bybitEu, inserted-resource=true, update-interval=86400, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定义分流, update-interval=86400, opt-parser=true, enabled=true
 ```
 
@@ -46,6 +48,12 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 已被 `Ai-All-In-One`（→ 美国节点）和 `国际媒体`（TikTok → 台湾节点）等远程资源占住，
 编译后 order_id 更靠前。若不提升优先级，自己加的规则不生效（实测：`chatgpt.com`
 仍命中 `Ai-All-In-One`）。
+
+### bybit 的两套出口
+
+`bybit.com`（全球站）→ `bybit` 组（菲律宾优先）；`bybit.eu`（EEA 站，API 在
+`api.bybit.eu`）→ `bybitEu` 组（德国 → 法国 → 英国）。两者用不同 `.list`，
+各自 `force-policy`，互不干扰。
 
 ## 用法二：整份配置（新设备初始化）
 
