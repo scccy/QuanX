@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 
 `Google`、`Gemini`、`YouTube` 三组都只使用 `美国节点`。搜索、登录、Gmail、Drive、Maps、Play、Google Voice、通用 API 和静态资源走 `Google`；Gemini 继续订阅独立的 AI 规则，YouTube 网页、资源和 API 一起走 `YouTube`。
 
-已有设备请先从模板同步 `[policy]` 中的这三组，再从 `[filter_remote]` 同步 `Google分流` 和 `Google直连覆盖` 两条订阅，替换旧的 `Google Voice` 订阅。`Google分流` 放在 `广告终结者` 之后、`Ai-All-In-One`、`国际媒体` 和 `全球加速` 之前；不加 `force-policy`，保留规则各自的策略。`Google直连覆盖` 只提升少量原先强制直连的下载、更新和推送主机，不提升通用 Google 域名规则，也不取消广告拦截。
+已有设备请先从模板同步 `[policy]` 中的这三组，再从 `[filter_remote]` 同步 `Google分流` 和 `Google直连覆盖` 两条订阅，替换旧的 `Google Voice` 订阅，并移除旧的 `Ai-All-In-One` 订阅。`Google分流` 放在 `广告终结者` 之后、`国际媒体` 和 `全球加速` 之前；不加 `force-policy`，保留规则各自的策略。`Google直连覆盖` 只提升少量原先强制直连的下载、更新和推送主机，不提升通用 Google 域名规则，也不取消广告拦截。
 
 ## AI / 游戏分流
 
@@ -52,10 +52,8 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 实测节点可达性（2026-12）：TikTok 走台湾节点正常（`tiktok.com` 301、`www.tiktok.com` 200），
 走美国/狮城节点时握手被掐断，故台湾放在首位。
 
-其中 ChatGPT / Claude / Gemini / TikTok 四条带 `inserted-resource=true`：这些域名
-已被 `Ai-All-In-One`（→ 美国节点）和 `国际媒体`（TikTok → 台湾节点）等远程资源占住，
-编译后 order_id 更靠前。若不提升优先级，自己加的规则不生效（实测：`chatgpt.com`
-仍命中 `Ai-All-In-One`）。
+ChatGPT、Claude 和 Gemini 使用各自的专用规则，不再订阅通用 AI 规则。
+ChatGPT / Claude / Gemini / TikTok 保留 `inserted-resource=true`，避免被综合代理或流媒体订阅抢先匹配。
 
 ### bybit 的两套出口
 
