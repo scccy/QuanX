@@ -1,3 +1,6 @@
 .DS_Store
 *.conf
 *.fileloc
+
+# 允许模板配置文件入库（订阅与证书已脱敏）
+!profiles/*.conf
