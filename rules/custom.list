@@ -1,0 +1,9 @@
+# 个人自定义分流
+# 一些容易漏掉的直连/代理规则
+host-suffix, ddgksf2013.top, proxy
+host, ad.12306.cn, direct
+host, sdkapp.uve.weibo.com, direct
+
+# 公司开发机
+IP-CIDR, 47.96.30.241/32, DIRECT, no-resolve
+IP-CIDR, 121.41.238.181/32, DIRECT, no-resolve

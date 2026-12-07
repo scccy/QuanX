@@ -1,0 +1,9 @@
+# bybit 全量分流
+# 说明：bybit.com 覆盖 api./ws./www. 等全部子域；bybit.app 会 301 到 app.bybit.com；
+#       bytick.com 为备用域名，顶点无服务但子域可用。
+#       不使用 bybit-aws.com —— 那是埋点域名，广告规则里已有 reject，收录会顶掉去广告。
+host-suffix, bybit.com, bybit
+host-suffix, bybitglobal.com, bybit
+host-suffix, bybit-global.com, bybit
+host-suffix, bybit.app, bybit
+host-suffix, bytick.com, bybit
