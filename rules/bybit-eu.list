@@ -1,0 +1,6 @@
+# Bybit EU（EEA 版）分流
+# 说明：bybit.eu 是 Bybit 欧洲实体站点，API 在 api.bybit.eu（实测 /v5/market/time 200）；
+#       host-suffix 一条即可覆盖 www / api / static / stream 等全部子域。
+#       该文件由 [filter_remote] 以 force-policy=bybitEu + inserted-resource=true 订阅，
+#       优先级高于其它远程规则（含 全球加速 里的 bybit 相关条目）。
+host-suffix, bybit.eu
