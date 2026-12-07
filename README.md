@@ -5,7 +5,9 @@ Quantumult X 自用配置与分流规则。
 ## 目录结构
 
 ```
-profiles/qx-template.conf   脱敏后的完整配置模板（含 24 个策略组）
+profiles/qx-template.conf   脱敏后的完整配置模板（含 27 个策略组）
+rules/google.list           Google、Google Voice 和 YouTube 分流
+rules/google-override.list  Google 的少量旧直连规则覆盖
 rules/bybit.list            bybit.com 系列分流（走 bybit 组 / 菲律宾）
 rules/bybit-eu.list         bybit.eu 系列分流（走 bybitEu 组 / 欧洲节点）
 rules/custom.list           个人自定义分流
@@ -28,6 +30,12 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 `bybit` 组必须在本地存在；同时这条资源需要压过其它远程规则（如 `全球加速` 里
 `DOMAIN-SUFFIX,bybit.com`），所以用 inserted-resource 提升到本地规则同级优先级。
 
+## Google 分流（美国节点）
+
+`Google`、`Gemini`、`YouTube` 三组都只使用 `美国节点`。搜索、登录、Gmail、Drive、Maps、Play、Google Voice、通用 API 和静态资源走 `Google`；Gemini 继续订阅独立的 AI 规则，YouTube 网页、资源和 API 一起走 `YouTube`。
+
+已有设备请先从模板同步 `[policy]` 中的这三组，再从 `[filter_remote]` 同步 `Google分流` 和 `Google直连覆盖` 两条订阅，替换旧的 `Google Voice` 订阅。`Google分流` 放在 `广告终结者` 之后、`Ai-All-In-One`、`国际媒体` 和 `全球加速` 之前；不加 `force-policy`，保留规则各自的策略。`Google直连覆盖` 只提升少量原先强制直连的下载、更新和推送主机，不提升通用 Google 域名规则，也不取消广告拦截。
+
 ## AI / 游戏分流
 
 模板里已含 6 个专用策略组，规则来自上游（自动跟随更新，不必自己维护）：
@@ -36,7 +44,7 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 |---|---|---|
 | ChatGPT | `TannayeJ/ai-vendor-rules` openai.list | 狮城 → 美国 → 菲律宾 |
 | Claude | `TannayeJ/ai-vendor-rules` claude.list | 美国 → 日本 → 狮城 |
-| Gemini | `VPSDance/ai-proxy-rules` google-ai.list | 狮城 → 美国 → 日本 |
+| Gemini | `VPSDance/ai-proxy-rules` google-ai.list | 仅美国 |
 | TikTok | `Semporia/TikTok-Unlock` TikTok.list | 台湾 → 美国 → 狮城 → 日本 → 香港 |
 | 美区游戏 | 本仓库 `USGames.list` | 美国 → 自动选择 → direct |
 | 国际游戏 | `blackmatrix7` Game.list | 美国 → 狮城 → 日本 → 台湾 → proxy |
