@@ -45,6 +45,7 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 | ChatGPT | `TannayeJ/ai-vendor-rules` openai.list | 狮城 → 美国 → 菲律宾 |
 | Claude | `TannayeJ/ai-vendor-rules` claude.list | 美国 → 日本 → 狮城 |
 | Gemini | `VPSDance/ai-proxy-rules` google-ai.list | 仅美国 |
+| Meta | `SynlenceLab/SynlenceRule` Meta.list（meta.ai / meta.com / Facebook / Instagram / WhatsApp / Threads / Llama 等） | 仅美国 |
 | TikTok | `Semporia/TikTok-Unlock` TikTok.list | 台湾 → 美国 → 狮城 → 日本 → 香港 |
 | 美区游戏 | 本仓库 `USGames.list` | 美国 → 自动选择 → direct |
 | 国际游戏 | `blackmatrix7` Game.list | 美国 → 狮城 → 日本 → 台湾 → proxy |
@@ -52,8 +53,8 @@ https://raw.githubusercontent.com/scccy/QuanX/main/rules/custom.list, tag=自定
 实测节点可达性（2026-12）：TikTok 走台湾节点正常（`tiktok.com` 301、`www.tiktok.com` 200），
 走美国/狮城节点时握手被掐断，故台湾放在首位。
 
-ChatGPT、Claude 和 Gemini 使用各自的专用规则，不再订阅通用 AI 规则。
-ChatGPT / Claude / Gemini / TikTok 保留 `inserted-resource=true`，避免被综合代理或流媒体订阅抢先匹配。
+ChatGPT、Claude、Gemini 和 Meta 使用各自的专用规则，不再订阅通用 AI 规则。
+ChatGPT / Claude / Gemini / Meta / TikTok 保留 `inserted-resource=true`，避免被综合代理或流媒体订阅抢先匹配。
 
 ### bybit 的两套出口
 
